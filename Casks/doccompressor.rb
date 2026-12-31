@@ -7,8 +7,8 @@ cask "doccompressor" do
   desc "Shrink DOCX, PPTX and XLSX files by compressing their embedded images"
   homepage "https://github.com/pattespatte/DocCompressor"
 
-  depends_on macos: :ventura
   depends_on formula: "pngquant"
+  depends_on macos: :ventura
 
   app "DocCompressor.app"
   binary "#{appdir}/DocCompressor.app/Contents/MacOS/DocCompressor", target: "doccompressor"
