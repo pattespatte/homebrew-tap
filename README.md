@@ -32,7 +32,7 @@ The casks are bumped manually after each release on GitHub, using `scripts/updat
 
 ## Notes
 
-- Both apps are ad-hoc signed and not notarised (notarisation requires an Apple Developer Program membership). Homebrew installs casks without the macOS quarantine flag, so `brew install --cask …` has no Gatekeeper prompt on first launch. Manually downloaded copies do get the flag; each app's README describes the one-time fallback (System Settings → Privacy & Security → Open Anyway, or `xattr -cr`).
+- Both apps are ad-hoc signed and not notarised (notarisation requires an Apple Developer Program membership). On recent macOS versions the quarantine flag can appear even on Homebrew-installed copies; run `xattr -cr /Applications/<App>.app` right after installing and before the first launch — launching with the flag set gets blocked by Gatekeeper, and the newest macOS versions can delete the app outright. Each app's README describes the manual-download fallback as well (System Settings → Privacy & Security → Open Anyway, or `xattr -cr`).
 - DocCompressor depends on the tiny `pngquant` formula for much smaller PNGs; `brew install --cask doccompressor` installs it automatically. ImageMagick (`brew install imagemagick`) is an optional extra for smaller JPEGs.
 - TextEncoder requires macOS 14 or later; DocCompressor requires macOS 13 or later.
 
